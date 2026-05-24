@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EGA Business – Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- LOGIN SCREEN -->
+  <div class="admin-login" id="adminLogin">
+    <div class="login-card">
+      <img src="../images/logo.png" alt="EGA Business" class="login-logo" />
+      <h1 class="login-title">Admin Panel</h1>
+      <p class="login-subtitle">EGA Business — Secure Access</p>
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="loginUser">Username</label>
+          <input type="text" id="loginUser" placeholder="admin" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" required />
+            <button type="button" class="pass-toggle" id="passToggle" aria-label="Show/hide password">
+              <i class="ti ti-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="login-error hidden" id="loginError">
+          <i class="ti ti-alert-circle"></i> Invalid credentials
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          <i class="ti ti-login"></i> Sign In
+        </button>
+        <p class="login-hint">Default: admin / ega2024 — change in Settings</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN LAYOUT -->
+  <div class="admin-layout hidden" id="adminApp">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-header">
+        <img src="../images/logo.png" alt="EGA Business" class="sidebar-logo" />
+        <span class="sidebar-brand">EGA <em>Admin</em></span>
+        <button class="sidebar-close" id="sidebarClose"><i class="ti ti-x"></i></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="sidebar-nav-item active" data-panel="dashboard">
+          <i class="ti ti-dashboard"></i><span>Dashboard</span>
+        </button>
+        <button class="sidebar-nav-item" data-panel="portfolio">
+          <i class="ti ti-layout-grid"></i><span>Portfolio</span>
+        </button>
+        <button class="sidebar-nav-item" data-panel="services">
+          <i class="ti ti-bolt"></i><span>Services</span>
+        </button>
+        <button class="sidebar-nav-item" data-panel="pricing">
+          <i class="ti ti-currency-pound"></i><span>Pricing</span>
+        </button>
+        <button class="sidebar-nav-item" data-panel="settings">
+          <i class="ti ti-settings"></i><span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" target="_blank" class="btn btn-ghost btn-sm">
+          <i class="ti ti-external-link"></i> View Website
+        </a>
+        <button class="btn btn-outline btn-sm" id="logoutBtn">
+          <i class="ti ti-logout"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="admin-main" id="adminMain">
+      <!-- TOP BAR -->
+      <header class="admin-topbar">
+        <button class="admin-topbar-toggle" id="sidebarToggle">
+          <i class="ti ti-menu-2"></i>
+        </button>
+        <h2 class="admin-page-title" id="pageTitle">Dashboard</h2>
+        <div class="admin-topbar-right">
+          <div class="admin-user">
+            <div class="admin-avatar">A</div>
+            <span>Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PANELS -->
+      <!-- DASHBOARD -->
+      <div class="admin-panel active" id="panel-dashboard">
+        <div class="admin-stats-grid" id="dashStats"></div>
+        <div class="dash-grid">
+          <div class="dash-card">
+            <h3><i class="ti ti-layout-grid"></i> Recent Portfolio Items</h3>
+            <div id="dashRecentPortfolio" class="dash-list"></div>
+          </div>
+          <div class="dash-card">
+            <h3><i class="ti ti-bolt"></i> Active Services</h3>
+            <div id="dashServicesList" class="dash-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PORTFOLIO PANEL -->
+      <div class="admin-panel" id="panel-portfolio">
+        <div class="panel-toolbar">
+          <h3 class="panel-title">Portfolio Items</h3>
+          <button class="btn btn-primary" id="btnAddPortfolio">
+            <i class="ti ti-plus"></i> Add Item
+          </button>
+        </div>
+
+        <!-- PORTFOLIO FORM -->
+        <div class="admin-form-card hidden" id="portfolioFormCard">
+          <h4 id="portfolioFormTitle">Add Portfolio Item</h4>
+          <form id="portfolioForm" class="admin-form">
+            <input type="hidden" id="pfId" />
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label for="pfTitle">Title *</label>
+                <input type="text" id="pfTitle" placeholder="e.g. Iron Maiden Band Tee" required />
+              </div>
+              <div class="form-group">
+                <label for="pfCategory">Category *</label>
+                <select id="pfCategory" required>
+                  <option value="">— Select Category —</option>
+                  <option value="screen-printing">Screen Printing</option>
+                  <option value="embroidery">Embroidery</option>
+                  <option value="tshirt">T-Shirt Design</option>
+                  <option value="vector">Vector Redraw</option>
+                  <option value="wrap">Wrap Design</option>
+                  <option value="social">Social Media</option>
+                  <option value="website">Website Design</option>
+                  <option value="logo">Logo Design</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="pfDesc">Description</label>
+              <textarea id="pfDesc" rows="3" placeholder="Brief description of this project…"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Portfolio Image</label>
+              <div class="upload-zone" id="uploadZone">
+                <i class="ti ti-cloud-upload"></i>
+                <p>Drop image here or <span>browse</span></p>
+                <small>PNG, JPG, WEBP — max 5MB</small>
+                <input type="file" id="pfImageFile" accept="image/*" style="display:none" />
+              </div>
+              <div class="upload-preview hidden" id="uploadPreview">
+                <img id="uploadPreviewImg" src="" alt="Preview" />
+                <button type="button" class="btn btn-outline btn-sm" id="removeImage">
+                  <i class="ti ti-x"></i> Remove
+                </button>
+              </div>
+              <p style="font-size:12px;color:var(--gray2);margin-top:8px;">Or paste an image URL:</p>
+              <input type="url" id="pfImageUrl" placeholder="https://example.com/image.jpg" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="ti ti-check"></i> Save Item
+              </button>
+              <button type="button" class="btn btn-outline" id="cancelPortfolioForm">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- PORTFOLIO LIST -->
+        <div class="admin-items-grid" id="adminPortfolioGrid"></div>
+        <p class="admin-empty hidden" id="portfolioAdminEmpty">
+          <i class="ti ti-photo-off"></i> No portfolio items yet. Add your first one above!
+        </p>
+      </div>
+
+      <!-- SERVICES PANEL -->
+      <div class="admin-panel" id="panel-services">
+        <div class="panel-toolbar">
+          <h3 class="panel-title">Services</h3>
+          <button class="btn btn-primary" id="btnAddService">
+            <i class="ti ti-plus"></i> Add Service
+          </button>
+        </div>
+
+        <div class="admin-form-card hidden" id="serviceFormCard">
+          <h4 id="serviceFormTitle">Add Service</h4>
+          <form id="serviceForm" class="admin-form">
+            <input type="hidden" id="sfId" />
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label for="sfTitle">Service Name *</label>
+                <input type="text" id="sfTitle" placeholder="e.g. Screen Printing Design" required />
+              </div>
+              <div class="form-group">
+                <label for="sfIcon">Icon Class</label>
+                <input type="text" id="sfIcon" placeholder="ti-shirt" />
+                <small>Tabler icon name e.g. ti-shirt, ti-star</small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="sfDesc">Description *</label>
+              <textarea id="sfDesc" rows="3" placeholder="Describe this service…" required></textarea>
+            </div>
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label for="sfPrice">Starting Price (£) *</label>
+                <input type="number" id="sfPrice" min="0" step="0.01" placeholder="25" required />
+              </div>
+              <div class="form-group">
+                <label for="sfUnit">Price Unit</label>
+                <input type="text" id="sfUnit" placeholder="per design" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="sfFeatures">Features (one per line)</label>
+              <textarea id="sfFeatures" rows="4" placeholder="Print-ready files&#10;Pantone matching&#10;Unlimited revisions"></textarea>
+            </div>
+            <div class="form-group form-check">
+              <label class="check-label">
+                <input type="checkbox" id="sfFeatured" />
+                <span>Mark as Featured / Popular</span>
+              </label>
+              <label class="check-label">
+                <input type="checkbox" id="sfActive" checked />
+                <span>Active (visible on website)</span>
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="ti ti-check"></i> Save Service
+              </button>
+              <button type="button" class="btn btn-outline" id="cancelServiceForm">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-services-list" id="adminServicesList"></div>
+        <p class="admin-empty hidden" id="servicesAdminEmpty">
+          <i class="ti ti-bolt-off"></i> No services yet. Add your first one above!
+        </p>
+      </div>
+
+      <!-- PRICING PANEL -->
+      <div class="admin-panel" id="panel-pricing">
+        <div class="panel-toolbar">
+          <h3 class="panel-title">Pricing Overview</h3>
+          <button class="btn btn-outline btn-sm" id="btnGoToServices">
+            <i class="ti ti-arrow-right"></i> Edit in Services
+          </button>
+        </div>
+        <p class="pricing-panel-note">
+          Pricing is managed through the <strong>Services</strong> panel. Set a price and unit for each service, then it automatically shows on the pricing section of your website.
+        </p>
+        <div class="pricing-overview-grid" id="pricingOverviewGrid"></div>
+      </div>
+
+      <!-- SETTINGS PANEL -->
+      <div class="admin-panel" id="panel-settings">
+        <div class="panel-toolbar">
+          <h3 class="panel-title">Site Settings</h3>
+        </div>
+        <div class="admin-form-card">
+          <form id="settingsForm" class="admin-form">
+            <h4>Business Information</h4>
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label for="setName">Business Name</label>
+                <input type="text" id="setName" />
+              </div>
+              <div class="form-group">
+                <label for="setTagline">Tagline</label>
+                <input type="text" id="setTagline" />
+              </div>
+              <div class="form-group">
+                <label for="setEmail">Contact Email</label>
+                <input type="email" id="setEmail" />
+              </div>
+              <div class="form-group">
+                <label for="setPhone">Phone / WhatsApp</label>
+                <input type="text" id="setPhone" />
+              </div>
+              <div class="form-group">
+                <label for="setLocation">Location</label>
+                <input type="text" id="setLocation" />
+              </div>
+            </div>
+            <h4 style="margin-top:28px;">Social Media Links</h4>
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label for="setInstagram"><i class="ti ti-brand-instagram"></i> Instagram URL</label>
+                <input type="url" id="setInstagram" placeholder="https://instagram.com/…" />
+              </div>
+              <div class="form-group">
+                <label for="setFacebook"><i class="ti ti-brand-facebook"></i> Facebook URL</label>
+                <input type="url" id="setFacebook" placeholder="https://facebook.com/…" />
+              </div>
+              <div class="form-group">
+                <label for="setTwitter"><i class="ti ti-brand-twitter"></i> Twitter / X URL</label>
+                <input type="url" id="setTwitter" placeholder="https://twitter.com/…" />
+              </div>
+              <div class="form-group">
+                <label for="setLinkedin"><i class="ti ti-brand-linkedin"></i> LinkedIn URL</label>
+                <input type="url" id="setLinkedin" placeholder="https://linkedin.com/…" />
+              </div>
+            </div>
+            <h4 style="margin-top:28px;">Admin Credentials</h4>
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label for="setAdminUser">Admin Username</label>
+                <input type="text" id="setAdminUser" />
+              </div>
+              <div class="form-group">
+                <label for="setAdminPass">New Password</label>
+                <input type="password" id="setAdminPass" placeholder="Leave blank to keep current" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="ti ti-check"></i> Save Settings
+              </button>
+              <button type="button" class="btn btn-outline" id="resetSettingsBtn">
+                <i class="ti ti-refresh"></i> Reset Defaults
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </main><!-- /admin-main -->
+  </div><!-- /admin-layout -->
+
+  <script src="../js/data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
